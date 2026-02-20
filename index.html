@@ -1,0 +1,416 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBloom AI - Your Daily Emotional Wellness Chatbot</title>
+    <meta name="description" content="MindBloom AI offers daily emotional check-ins, mood tracking, and personalized insights through a compassionate AI chatbot to foster a healthier mind.">
+    <style>
+        /* Basic Styling for Readability - Not production-ready CSS, but provides a clear visual structure for the content. */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4a90e2;
+            text-decoration: none;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #4a90e2;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e0f2f7 0%, #c1e4f3 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: #2c3e50;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            color: #555;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #4a90e2;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            background-color: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        /* Section General */
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .section h2 {
+            font-size: 2.8em;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+        .section:nth-of-type(even) {
+            background-color: #f0f8ff;
+        }
+
+        /* Features Grid */
+        .features-grid, .how-it-works-grid, .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-item, .step-item, .pricing-card {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-item:hover, .step-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .feature-item h3, .step-item h3, .pricing-card h3 {
+            color: #4a90e2;
+            margin-top: 0;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        .feature-item p, .step-item p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            text-align: center;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-card.highlight {
+            border: 3px solid #4a90e2;
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.2);
+            transform: translateY(-5px);
+        }
+        .pricing-card .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        .pricing-card .price span {
+            font-size: 0.5em;
+            font-weight: normal;
+            color: #777;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+        .pricing-card ul li {
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        .pricing-card ul li::before {
+            content: '✓'; /* Checkmark */
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .pricing-card ul li.unavailable::before {
+            content: '✗'; /* Crossmark */
+            color: #dc3545;
+        }
+        .pricing-card .btn {
+            width: 80%;
+            margin: 0 auto 15px auto;
+            padding: 12px 25px;
+            font-size: 1em;
+        }
+        .pricing-card .btn.secondary {
+            background-color: #6c757d;
+        }
+        .pricing-card .btn.secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* Call To Action Section */
+        .cta-section {
+            background: linear-gradient(45deg, #4a90e2 0%, #7b68ee 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        .cta-section h2 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+        .cta-section .btn {
+            background-color: #ffffff;
+            color: #4a90e2;
+        }
+        .cta-section .btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #343a40;
+            color: #f8f9fa;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        footer nav ul {
+            margin-bottom: 20px;
+        }
+        footer nav ul li a {
+            color: #adb5bd;
+            font-weight: normal;
+        }
+        footer nav ul li a:hover {
+            color: #ffffff;
+        }
+        .social-icons {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .social-icons a {
+            margin: 0 12px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+        .social-icons img {
+            width: 28px;
+            height: 28px;
+            filter: invert(80%) sepia(0%) saturate(0%) hue-rotate(200deg) brightness(120%) contrast(100%); /* Light grey */
+        }
+        .social-icons a:hover img {
+            filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(200deg) brightness(100%) contrast(100%); /* White */
+        }
+        footer p {
+            margin: 0;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">MindBloom AI</a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#cta">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>Embrace Your Inner Calm: Daily Emotional Support, Powered by AI.</h1>
+                <p>Connect with a compassionate AI chatbot designed for daily check-ins, mood tracking, and personalized insights to foster a healthier, happier mind.</p>
+                <a href="#pricing" class="btn">Start Your Free Journey</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <h2>Your Path to a Brighter Mind</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>Daily Mood Tracking & Reflection</h3>
+                        <p>Log your feelings, understand triggers, and visualize your emotional journey over time. Gain clarity on what truly impacts your well-being.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Personalized AI Conversations</h3>
+                        <p>Engage in supportive, non-judgmental chats that adapt to your unique needs. Our AI actively listens, offers guidance, and helps you explore your thoughts in a safe space.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Guided Wellness Exercises</h3>
+                        <p>Access a rich library of mindfulness meditations, effective breathing techniques, and insightful journaling prompts to manage stress, reduce anxiety, and build emotional resilience.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Private & Secure</h3>
+                        <p>Your conversations are always confidential and encrypted. We prioritize your privacy, ensuring a completely safe and secure environment for your personal growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section">
+            <div class="container">
+                <h2>Simple Steps to Inner Peace</h2>
+                <div class="how-it-works-grid">
+                    <div class="step-item">
+                        <h3>1. Download & Create Your Profile</h3>
+                        <p>Get the MindBloom AI app on your smartphone or tablet. Set up your secure, anonymous profile in minutes.</p>
+                    </div>
+                    <div class="step-item">
+                        <h3>2. Daily Emotional Check-in</h3>
+                        <p>Chat with your AI companion whenever you need. Share your thoughts, feelings, or simply reflect on your day.</p>
+                    </div>
+                    <div class="step-item">
+                        <h3>3. Receive Personalized Insights & Tools</h3>
+                        <p>Get tailored feedback, discover patterns in your mood, and access recommended exercises to support your emotional health.</p>
+                    </div>
+                    <div class="step-item">
+                        <h3>4. Track Your Progress & Grow</h3>
+                        <p>Monitor your well-being trends, celebrate your milestones, and witness your emotional resilience strengthen over time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section">
+            <div class="container">
+                <h2>Choose Your Path to Well-being</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Basic Support</h3>
+                        <div class="price">$0<span style="font-size: 0.5em;"> / month</span></div>
+                        <ul>
+                            <li>Daily emotional check-ins</li>
+                            <li>Basic mood tracking</li>
+                            <li>Limited access to wellness library</li>
+                            <li class="unavailable">Unlimited personalized AI chats</li>
+                            <li class="unavailable">Advanced mood analytics</li>
+                        </ul>
+                        <a href="#" class="btn secondary">Get Started Free</a>
+                    </div>
+                    <div class="pricing-card highlight">
+                        <h3>Full Well-being</h3>
+                        <div class="price">$9.99<span style="font-size: 0.5em;"> / month</span></div>
+                        <p style="font-size: 0.9em; margin-top: -15px; color: #777;">($79.99 / year - save 33%)</p>
+                        <ul>
+                            <li>Unlimited personalized AI chats</li>
+                            <li>Advanced mood analytics</li>
+                            <li>Full access to all guided exercises</li>
+                            <li>Priority support</li>
+                            <li>Ad-free experience</li>
+                        </ul>
+                        <a href="#" class="btn">Go Premium Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call To Action Section -->
+        <section id="cta" class="cta-section">
+            <div class="container">
+                <h2>Ready to Nurture Your Mind?</h2>
+                <p>Take the first step towards a calmer, more balanced you. Your journey to emotional well-being starts here.</p>
+                <a href="#pricing" class="btn">Start Your Free Journey Today</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><img src="https://img.icons8.com/ios-filled/28/adb5bd/facebook-new.png" alt="Facebook"></a>
+                <a href="#" aria-label="Twitter"><img src="https://img.icons8.com/ios-filled/28/adb5bd/twitter.png" alt="Twitter"></a>
+                <a href="#" aria-label="Instagram"><img src="https://img.icons8.com/ios-filled/28/adb5bd/instagram-new--v1.png" alt="Instagram"></a>
+                <a href="#" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/28/adb5bd/linkedin.png" alt="LinkedIn"></a>
+            </div>
+            <p>&copy; 2023 MindBloom AI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+```
